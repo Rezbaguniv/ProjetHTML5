@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundForge – Studio de Création Musicale</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>🎵 SoundForge</h1>
+    <p>Composez votre boucle rythmique et publiez-la sur le fil communautaire</p>
+  </header>
+
+  <main class="app-container">
+    <!-- SECTION 1 : STUDIO DE CRÉATION -->
+    <section class="panel studio-panel">
+      <div class="panel-header">
+        <h2>🎛️ Studio de création</h2>
+        <div class="transport-controls">
+          <button id="btn-play" class="btn btn-primary">▶ Lecture</button>
+          <button id="btn-stop" class="btn btn-secondary">⏹ Stop</button>
+          <button id="btn-clear" class="btn btn-outline">Effacer</button>
+        </div>
+      </div>
+
+      <!-- Réglage du Tempo -->
+      <div class="bpm-control">
+        <label for="bpm-slider">Tempo : <strong><span id="bpm-value">120</span> BPM</strong></label>
+        <input type="range" id="bpm-slider" min="70" max="180" value="120">
+      </div>
+
+      <!-- Grille du Séquenceur (générée dynamiquement en JS) -->
+      <div id="sequencer-grid" class="sequencer-grid" aria-label="Grille du séquenceur musical"></div>
+
+      <!-- Formulaire de publication -->
+      <form id="publish-form" class="publish-form">
+        <h3>Publier votre création</h3>
+        <div class="form-row">
+          <input type="text" id="track-title" placeholder="Titre du morceau (ex: Nuit Électro)" required maxlength="40">
+          <input type="text" id="track-author" placeholder="Votre pseudo" required maxlength="25">
+          <button type="submit" class="btn btn-accent">🚀 Publier</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SECTION 2 : GALERIE COMMUNAUTAIRE -->
+    <section class="panel gallery-panel">
+      <div class="panel-header">
+        <h2>🌍 Morceaux publiés</h2>
+        <span id="track-count" class="badge">0 morceau</span>
+      </div>
+      <div id="gallery-list" class="gallery-list"></div>
+    </section>
+  </main>
+
+  <script src="js/audio.js"></script>
+</body>
+</html>
