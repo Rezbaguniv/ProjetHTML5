@@ -8,49 +8,158 @@
 </head>
 <body>
   <header class="app-header">
-    <h1>🎵 SoundForge</h1>
-    <p>Composez votre boucle rythmique et publiez-la sur le fil communautaire</p>
+    <div class="header-top">
+      <div>
+        <h1>🎵 SoundForge</h1>
+        <p>Studio de composition multi-pistes et partage communautaire</p>
+      </div>
+      <!-- NAVIGATION PAR ONGLETS -->
+      <nav class="tabs-nav" aria-label="Navigation principale">
+        <button type="button" class="tab-btn active" data-tab="tab-creation">🎛️ Création</button>
+        <button type="button" class="tab-btn" data-tab="tab-published">
+          🌍 Morceaux publiés <span id="tab-badge-count" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
   <main class="app-container">
-    <!-- SECTION 1 : STUDIO DE CRÉATION -->
-    <section class="panel studio-panel">
-      <div class="panel-header">
-        <h2>🎛️ Studio de création</h2>
-        <div class="transport-controls">
+    <!-- ===================================================== -->
+    <!-- ONGLET 1 : CRÉATION MUSICALE                          -->
+    <!-- ===================================================== -->
+    <section id="tab-creation" class="tab-content active">
+      
+      <!-- 1. Barre de transport, BPM et Longueur du morceau -->
+      <div class="panel toolbar-panel">
+        <div class="transport-group">
           <button id="btn-play" class="btn btn-primary">▶ Lecture</button>
           <button id="btn-stop" class="btn btn-secondary">⏹ Stop</button>
-          <button id="btn-clear" class="btn btn-outline">Effacer</button>
+          <button id="btn-clear" class="btn btn-outline">🗑️ Tout vider</button>
+        </div>
+
+        <div class="settings-group">
+          <!-- Réglage BPM -->
+          <div class="control-box">
+            <label for="bpm-input">Tempo (BPM)</label>
+            <div class="inline-inputs">
+              <input type="range" id="bpm-slider" min="60" max="200" value="120">
+              <input type="number" id="bpm-input" min="60" max="200" value="120" class="num-input">
+            </div>
+          </div>
+
+          <!-- Réglage Longueur du morceau -->
+          <div class="control-box">
+            <label for="song-length">Longueur (pas)</label>
+            <div class="inline-inputs">
+              <input type="number" id="song-length" min="4" max="128" step="4" value="16" class="num-input">
+              <div class="quick-lengths">
+                <button type="button" class="btn-chip" data-len="8">8</button>
+                <button type="button" class="btn-chip active" data-len="16">16</button>
+                <button type="button" class="btn-chip" data-len="32">32</button>
+                <button type="button" class="btn-chip" data-len="64">64</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Réglage du Tempo -->
-      <div class="bpm-control">
-        <label for="bpm-slider">Tempo : <strong><span id="bpm-value">120</span> BPM</strong></label>
-        <input type="range" id="bpm-slider" min="70" max="180" value="120">
+      <!-- 2. Ajout d'instruments & Inspecteur de paramètres -->
+      <div class="studio-top-grid">
+        <!-- Catalogue d'instruments à ajouter -->
+        <div class="panel add-instrument-panel">
+          <h2>➕ Ajouter un instrument</h2>
+          <p class="hint">Chaque instrument ajoute ses propres lignes de notes ou de percussions.</p>
+          <div class="instrument-buttons">
+            <button type="button" class="btn btn-inst" data-add-inst="drums">🥁 Batterie</button>
+            <button type="button" class="btn btn-inst" data-add-inst="synth">🎹 Synthétiseur</button>
+            <button type="button" class="btn btn-inst" data-add-inst="bass">🎸 Basse</button>
+            <button type="button" class="btn btn-inst" data-add-inst="keys">🎼 Piano Électrique</button>
+          </div>
+        </div>
+
+        <!-- Inspecteur de l'instrument sélectionné -->
+        <div class="panel inspector-panel" id="instrument-inspector">
+          <div class="inspector-header">
+            <h2>🎚️ Réglages : <span id="selected-inst-name">Aucun</span></h2>
+            <span class="badge" id="selected-inst-type">Cliquez sur un instrument</span>
+          </div>
+
+          <div id="inspector-controls" class="inspector-controls">
+            <div class="param-item">
+              <label for="param-volume">Volume : <strong id="val-volume">80%</strong></label>
+              <input type="range" id="param-volume" min="0" max="1" step="0.05" value="0.8">
+            </div>
+
+            <div class="param-item" id="wrap-waveform">
+              <label for="param-waveform">Timbre / Onde</label>
+              <select id="param-waveform">
+                <option value="triangle">Triangle (Doux)</option>
+                <option value="sine">Sinus (Pur)</option>
+                <option value="sawtooth">Dent de scie (Riche)</option>
+                <option value="square">Carrée (Rétro 8-bit)</option>
+              </select>
+            </div>
+
+            <div class="param-item">
+              <label for="param-cutoff">Filtre (Brillance) : <strong id="val-cutoff">4000 Hz</strong></label>
+              <input type="range" id="param-cutoff" min="250" max="8000" step="50" value="4000">
+            </div>
+
+            <div class="param-item">
+              <label for="param-release">Durée note : <strong id="val-release">0.25 s</strong></label>
+              <input type="range" id="param-release" min="0.08" max="0.8" step="0.02" value="0.25">
+            </div>
+
+            <div class="param-item" id="wrap-octave">
+              <label for="param-octave">Octave</label>
+              <select id="param-octave">
+                <option value="-1">-1 (Grave)</option>
+                <option value="0" selected>0 (Standard)</option>
+                <option value="1">+1 (Aigu)</option>
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Grille du Séquenceur (générée dynamiquement en JS) -->
-      <div id="sequencer-grid" class="sequencer-grid" aria-label="Grille du séquenceur musical"></div>
+      <!-- 3. Zone d'arrangement multi-pistes (lignes par instrument + Drag & Drop) -->
+      <div class="arrangement-header">
+        <h2>🎼 Pistes du morceau</h2>
+        <span class="hint">Astuce : glissez-déposez une case allumée pour déplacer une note dans le morceau.</span>
+      </div>
+      <div id="tracks-container" class="tracks-container"></div>
 
-      <!-- Formulaire de publication -->
-      <form id="publish-form" class="publish-form">
-        <h3>Publier votre création</h3>
+      <!-- 4. Clavier visuel interactif (correspondance touches clavier -> notes/éléments) -->
+      <div class="panel keyboard-panel">
+        <div class="keyboard-header">
+          <h3>⌨️ Clavier en direct (<span id="kb-inst-label">-</span>)</h3>
+          <span class="hint">Appuyez sur les touches de votre clavier d'ordinateur ou cliquez ci-dessous pour tester les sons</span>
+        </div>
+        <div id="live-keyboard" class="live-keyboard"></div>
+      </div>
+
+      <!-- 5. Publication du morceau -->
+      <form id="publish-form" class="panel publish-form">
+        <h3>🚀 Publier cette composition</h3>
         <div class="form-row">
-          <input type="text" id="track-title" placeholder="Titre du morceau (ex: Nuit Électro)" required maxlength="40">
+          <input type="text" id="track-title" placeholder="Titre du morceau (ex: Synthwave Angers)" required maxlength="45">
           <input type="text" id="track-author" placeholder="Votre pseudo" required maxlength="25">
-          <button type="submit" class="btn btn-accent">🚀 Publier</button>
+          <button type="submit" class="btn btn-accent">Publier dans la galerie</button>
         </div>
       </form>
     </section>
 
-    <!-- SECTION 2 : GALERIE COMMUNAUTAIRE -->
-    <section class="panel gallery-panel">
-      <div class="panel-header">
-        <h2>🌍 Morceaux publiés</h2>
-        <span id="track-count" class="badge">0 morceau</span>
+    <!-- ===================================================== -->
+    <!-- ONGLET 2 : MORCEAUX PUBLIÉS (Aperçu fonctionnel)      -->
+    <!-- ===================================================== -->
+    <section id="tab-published" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🌍 Morceaux publiés par la communauté</h2>
+          <span id="track-count" class="badge">0 morceau</span>
+        </div>
+        <div id="gallery-list" class="gallery-list"></div>
       </div>
-      <div id="gallery-list" class="gallery-list"></div>
     </section>
   </main>
 
